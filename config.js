@@ -1,0 +1,144 @@
+window.config = {
+  fullscreen: true,
+  
+  // These are some general settings of the patch display.
+  patch: {
+    size: [1920, 1080],
+    indicate_points: "both",
+    point_indicator_html: "<span style='color:black;'>%%</span>",
+    points_display_html: "<span style='color:black;'>Points: %%</span>",
+    next_patch_click_html: "Next",
+  },
+  
+  // After reaching max_points, the experiment terminates.
+  max_points: 50,
+  
+  // Positions of the elements on the screen
+  grid: {
+    columns: 14,
+    rows: 10,
+    hspacing: 130,
+    vspacing: 95,
+    hjitter: 40,
+    vjitter: 40,
+    hoffset: 45,
+    voffset: 45,
+  },
+  
+  // How quick the stimuli move. Set to 0 for static
+  movement_speed: 30,
+  
+  patch_types: [
+    {
+      id: "A",
+      name: "ConditionA",
+      movement_speed: 0,
+      background_color: "#EAF6FF",
+      travel_time: 1000,
+      intro: "<h2>Aufgabeninstruktion</h2><ul><li><b>Rote Haie:</b>möglichst schnell und präszise anklicken(+1 Punkt).</li><li><b>Andersfarbige Haie:</b> nicht anklicken(-5 Punkte).</li><li><b> möglcihst viele Punkte sammeln.</li></ul>",
+      elements: [
+        {
+          role: "target",
+          amount: 50,
+          points: 1,
+          images: ["shark_b_red_50px.gif"],
+          speed: 0,
+          trial_ends_when_all_collected: true
+        },
+        {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_b_pink_50px.gif"],
+          speed: 0,
+          collectible: true
+        },
+         {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_a_green_50px.gif"],
+          speed: 0,
+          collectible: true
+        },
+         {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_a_blue_50px.gif"],
+          speed: 0,
+          collectible: true
+        }
+      ]
+    },
+    {
+      id: "B",
+      name: "ConditionB",
+      movement_speed: 30,
+      intro: "<h2>Aufgabeninstruktion</h2><ul><li><b>Rote Haie:</b>möglichst schnell und präszise anklicken(+1 Punkt).</li><li><b>Andersfarbige Haie:</b> nicht anklicken(-5 Punkte).</li><li><b> möglcihst viele Punkte sammeln.</li></ul>",
+      background_color: "#EAF6FF",
+      travel_time: 1000,
+      elements: [
+        {
+          role: "target",
+          amount: 50,
+          points: 1,
+          images: ["shark_b_red_50px.gif"],
+          speed: 30,
+          rotate_with_movement: true, 
+          trial_ends_when_all_collected: true
+        },
+        {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_b_pink_50px.gif"], 
+          speed: 30, 
+          rotate_with_movement: true, 
+          collectible: true
+        },
+        {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_a_green_50px.gif"],
+          speed: 30,
+          rotate_with_movement: true,
+          collectible: true
+        },
+        {
+          role: "distractor",
+          amount: 30,
+          points: -5,
+          images: ["shark_a_blue_50px.gif"],
+          speed: 30,
+          rotate_with_movement: true, 
+          collectible: true
+        }
+      ]
+  },
+  ],
+  design: {
+    sequences: [
+      "(ABABABABABABAB)~1",
+    ],
+    selection_method: "participant",
+
+    // Show a feedback screen every 2 patches
+    inter_trial_screen: {
+      every_n_patches: 2,
+      html: "You have collected {{points}} of {{max_points}} points!<br>Current Rate: {{rate}} Points/Minute.",
+      button_text: "Continue"
+    }
+  },
+
+  data: {
+    mode: "offline"
+  },
+
+  pre_experiment: {
+    skip_all: false,
+    consent: true,
+    instructions: true,
+  }
+};
