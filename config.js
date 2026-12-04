@@ -11,7 +11,7 @@ window.config = {
   },
   
   // After reaching max_points, the experiment terminates.
-  max_points: 50,
+  max_points: null,
   
   // Positions of the elements on the screen
   grid: {
@@ -19,8 +19,8 @@ window.config = {
     rows: 10,
     hspacing: 130,
     vspacing: 95,
-    hjitter: 40,
-    vjitter: 40,
+    hjitter: 120,
+    vjitter: 90,
     hoffset: 45,
     voffset: 45,
   },
@@ -49,7 +49,7 @@ window.config = {
           role: "distractor",
           amount: 30,
           points: -5,
-          images: ["shark_b_pink_50px.gif"],
+          images: ["shark_b_pink_50px.gif.gif"],
           speed: 0,
           collectible: true
         },
@@ -92,7 +92,7 @@ window.config = {
           role: "distractor",
           amount: 30,
           points: -5,
-          images: ["shark_b_pink_50px.gif"], 
+          images: ["shark_b_pink_50px.gif.gif"], 
           speed: 30, 
           rotate_with_movement: true, 
           collectible: true
@@ -127,7 +127,7 @@ window.config = {
     // Show a feedback screen every 2 patches
     inter_trial_screen: {
       every_n_patches: 2,
-      html: "You have collected {{points}} of {{max_points}} points!<br>Current Rate: {{rate}} Points/Minute.",
+      html: "Zwischenstand<br>Gesammelte Punkte: {{points}}<br<Geschwindigkeit: {{rate}} Punkte pro Minute<br>Versuche, die roten Wale weiterhin so schnell wie moeglich anklicken!",
       button_text: "Continue"
     }
   },

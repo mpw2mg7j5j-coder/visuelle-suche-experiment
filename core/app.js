@@ -4949,7 +4949,7 @@ function createTimeline() {
       on_element_initialized: function on_element_initialized(img) {
         var elStyler = (0, _popmotion.styler)(img);
         img._styler = elStyler;
-        img._rotation = 0;
+        img._styler.set("rotate", Math.random() * 360);
         if (img.rotate_with_movement && img.initial_velocity) {
           var _img$initial_velocity = _slicedToArray(img.initial_velocity, 2),
             vx = _img$initial_velocity[0],
