@@ -74,7 +74,7 @@ window.config = {
     {
       id: "B",
       name: "ConditionB",
-      movement_speed: 30,
+      movement_speed: 40,
       intro: "<h2>Aufgabeninstruktion</h2><ul><li><b>Rote Haie:</b>möglichst schnell und präszise anklicken(+1 Punkt).</li><li><b>Andersfarbige Haie:</b> nicht anklicken(-5 Punkte).</li><li><b> möglcihst viele Punkte sammeln.</li></ul>",
       background_color: "#EAF6FF",
       travel_time: 1000,
@@ -84,7 +84,7 @@ window.config = {
           amount: 50,
           points: 1,
           images: ["shark_b_red_50px.gif"],
-          speed: 30,
+          speed: 40,
           rotate_with_movement: true, 
           trial_ends_when_all_collected: true
         },
@@ -93,7 +93,7 @@ window.config = {
           amount: 30,
           points: -5,
           images: ["shark_b_pink_50px.gif.gif"], 
-          speed: 30, 
+          speed: 40, 
           rotate_with_movement: true, 
           collectible: true
         },
@@ -102,7 +102,7 @@ window.config = {
           amount: 30,
           points: -5,
           images: ["shark_a_green_50px.gif"],
-          speed: 30,
+          speed: 40,
           rotate_with_movement: true,
           collectible: true
         },
@@ -111,7 +111,7 @@ window.config = {
           amount: 30,
           points: -5,
           images: ["shark_a_blue_50px.gif"],
-          speed: 30,
+          speed: 40,
           rotate_with_movement: true, 
           collectible: true
         }
@@ -127,7 +127,7 @@ window.config = {
     // Show a feedback screen every 2 patches
     inter_trial_screen: {
       every_n_patches: 2,
-      html: "Zwischenstand<br>Gesammelte Punkte: {{points}}<br<Geschwindigkeit: {{rate}} Punkte pro Minute<br>Versuche, die roten Wale weiterhin so schnell wie moeglich anklicken!",
+      html: "Zwischenstand<br>Gesammelte Punkte: {{points}}<br>Benötigte Zeit: {{seconds}} Sekunden",
       button_text: "Continue"
     }
   },
@@ -140,5 +140,35 @@ window.config = {
     skip_all: false,
     consent: true,
     instructions: true,
+  },
+
+before_main_task: [
+  {
+    type: "survey-multi-choice",
+    preamble: "<h2>Fragebogen zur visuellen Suche</h2>",
+    questions: [
+      {
+        prompt: "Wie alt sind Sie?",
+        options: ["18–20", "21–25", "26–30", "Über 30"],
+        required: true
+      },
+      {
+        prompt: "Welches Geschlecht haben Sie?",
+        options: ["Weiblich", "Männlich", "Divers"],
+        required: true
+      },
+      {
+        prompt: "Spielen Sie aktuell Videospiele?",
+        options: ["Ja", "Nein"],
+        required: true
+      },
+      {
+        prompt: "Wie viele Stunden pro Woche spielen Sie ungefähr Videospiele?",
+        options: ["0", "1–5", "6–10", "11–15", "16–20", "Mehr als 20"],
+        required: true
+      }
+    
+    ]
   }
+],
 };

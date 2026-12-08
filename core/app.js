@@ -5556,7 +5556,7 @@ var ForagingPatchPlugin = /*#__PURE__*/function () {
   };
   _proto.cover = function cover(DOM_img) {
     if (DOM_img.state == "uncollected") {
-      DOM_img.src = DOM_img.covered_image;
+      DOM_img.src = DOM_img.covered_image + "?fish=" + Math.random();
       DOM_img.mouseover_state = 'covered';
       if (DOM_img.uncover_sound) {
         //hinzugefügt wegen loop
