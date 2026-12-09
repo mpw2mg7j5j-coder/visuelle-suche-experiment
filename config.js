@@ -7,7 +7,7 @@ window.config = {
     indicate_points: "both",
     point_indicator_html: "<span style='color:black;'>%%</span>",
     points_display_html: "<span style='color:black;'>Points: %%</span>",
-    next_patch_click_html: "Next",
+    next_patch_click_html: "---",
   },
   
   // After reaching max_points, the experiment terminates.
